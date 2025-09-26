@@ -1,0 +1,33 @@
+command:
+- ${env}
+- ${interpreter}
+- ${program}
+- fit
+- ${args}
+method: grid
+metric:
+  goal: maximize
+  name: val2
+name: pumapNG20_repeat12
+parameters:
+  config:
+    values:
+    - baseline/conf_new/tmp/pumapNG20config.yaml
+  model.p1:
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+  model.p2:
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+  model.p3:
+    values:
+    - 2
+program: main.py
+project: DMTHI

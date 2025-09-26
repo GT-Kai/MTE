@@ -1,0 +1,30 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: DMTNML_HUADA_BIN20
+name: sweep_huada_bin20
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/m1m2_zzl_bin20.yaml']
+  data.top_genes_m1:
+    values: [50, 200, 600]
+  model.nu_lat:
+    values: [0.005, 0.02, 0.05, 0.2]
+  data.init_args.K:
+    values: [5, 20, 100, 500]
+  model.T_num_layers:
+    values: [1,2,]
+  model.num_use_moe:
+    values: [1,2]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - fit
+  - ${args} 

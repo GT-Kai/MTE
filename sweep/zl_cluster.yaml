@@ -1,0 +1,22 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: DMTNML_HUADA_BIN20
+name: sweep_huada_bin20
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/m1m2_zzl_bin20_ckpt.yaml']
+  trainer.callbacks.init_args.resolution:
+    values: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - validate
+  - ${args} 

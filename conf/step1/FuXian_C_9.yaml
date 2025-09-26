@@ -1,0 +1,86 @@
+seed_everything: 42
+# ckpt_path: "/ssdwork/zangzelin/lck/zzl/dmtme4cellmerge/logs/DMTNML_HUADA_bin20/u8lyrm6g/checkpoints/epoch=7-step=1048.ckpt"
+
+data:
+  class_path: datamodel.datamodel_Y_EC_FuXian_v0_C_9.M1M2DataModule
+  init_args:
+    pca_dim: 50
+    batch_size: 1000
+    sample_data_size_m1: 400000  # 默认采样数据大小
+    sample_data_size_m2: 600000  # 默认采样数据大小
+    top_genes_m1: 600  # 添加M1的top_genes参数
+    top_genes_m2: 1400  # 添加M2的top_genes参数
+    m1_gene_missing_rate_threshold: 0.01 # 保留缺失率最低的60%基因（不再是缺失率阈值）
+    n_cluster: 100  # 添加聚类数参数
+    num_workers: 2
+    K: 10
+    n_f_per_cluster: 3
+    l_token: 10
+    data_path: /storage/zangzelin/data
+    top_genes: 500  # 明确设置top_genes以匹配model.num_input_dim
+    use_cache: true   # 启用缓存机制
+    # top_k: 2
+    # plot_genes: ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2']
+    # index_genes: ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2']
+    # ckpt_path: "/ssdwork/zangzelin/lck/zzl/dmtme4cellmerge/logs/DMTNML_HUADA_bin20/u8lyrm6g/checkpoints/epoch=7-step=1048.ckpt"
+
+model:
+  class_path: model.DMT_Align.DMTEVT_model
+  init_args:
+    num_input_dim_m1: 50
+    num_input_dim_m2: 50
+    lr: 0.005 
+    nu_lat: 0.01
+    nu_emb: 0.01
+    exaggeration_lat: 1
+    exaggeration_emb: 2
+    sample_rate_feature: 1.0
+    T_hidden_size: 512
+    weight_decay: 0.000000001
+    num_use_moe: 1
+    T_num_layers: 6
+    max_epochs: 1000
+    num_classes: 73
+    dim_lat: 10
+    mse_weight: 10
+    t_mul: 5.0
+
+
+
+trainer:
+  logger:
+    class_path: lightning.pytorch.loggers.WandbLogger
+    init_args:
+      save_dir: logs/
+      name: huada_fx_c_9
+  callbacks:
+    # - class_path: lightning.pytorch.callbacks.ModelCheckpoint
+    #   init_args:
+    #     dirpath: 'zzl_checkpoints/'
+    #     save_last: true
+    - class_path: call_backs.visualize_results_m1m2.WandbSignalPlotCallback
+      init_args:
+        inter: 5
+        dirpath: 'zzl_checkpoints/'
+        fully_eval: true
+        dataset: 'HUADA_FX_C_9'
+        resolution: 0.1
+  # 可视化回调已禁用 - 如需启用请取消注释以下部分
+  #   - class_path: call_backs.visualize_results_m1m2.WandbSignalPlotCallback
+  #     init_args:
+  #       inter: 5
+  #       dirpath: 'zzl_checkpoints/'
+  #       fully_eval: true
+  #       dataset: 'HUADA_PBMC_M2_ALL'
+  max_epochs: 200
+  devices: 1
+  accelerator: gpu
+  # strategy: ddp_find_unused_parameters_true 
+  check_val_every_n_epoch: 50
+  enable_checkpointing: False
+  # use deepspeed
+  strategy:
+    class_path: lightning.pytorch.strategies.DDPStrategy
+    init_args:
+      find_unused_parameters: false
+      static_graph: true   # Lightning 2.x 可用；模型结构固定时更高效

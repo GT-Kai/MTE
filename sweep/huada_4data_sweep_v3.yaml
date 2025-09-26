@@ -1,0 +1,31 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: HUADA_4data
+name: sweep_huada_EC_InitNetworkMLP_vs_Linear
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/Y_EC.yaml', 'conf/step1/Y_K4.yaml', 'conf/step1/Y_K5.yaml','conf/step1/Y_C1.yaml']
+    # values: ['conf/step1/Y_C1.yaml', 'conf/step1/Y_EC.yaml', 'conf/step1/Y_K4.yaml', 'conf/step1/Y_K5.yaml']
+    # values: ['conf/step1/Y_EC.yaml']
+  data.m1_gene_missing_rate_threshold:
+    values: [0.2]
+  data.top_genes_m1:
+    values: [600]  # 600 500 400 300 200 100
+  model.class_path:
+    values: ['model.DMT_Align.DMTEVT_model', 'model.DMT_Align_Linear.DMTEVT_model']
+  model.mse_weight:
+    # values: [1, 2, 3, 10, 20, 50]
+    values: [50]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - fit
+  - ${args} 

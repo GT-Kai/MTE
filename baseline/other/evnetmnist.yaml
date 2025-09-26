@@ -1,0 +1,33 @@
+command:
+- ${env}
+- ${interpreter}
+- ${program}
+- fit
+- ${args}
+method: grid
+metric:
+  goal: maximize
+  name: val1
+name: evnetmnist_repeat12
+parameters:
+  config:
+    values:
+    - baseline/conf_new/tmp/evnetmnistconfig.yaml
+  model.p1:
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+  model.p2:
+    values:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+  model.p3:
+    values:
+    - 2
+program: main.py
+project: DMTHI

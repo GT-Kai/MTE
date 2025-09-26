@@ -1,0 +1,43 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: HUADA_4data
+name: sweep_huada_EC_genes
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/Y_EC.yaml']
+  data.class_path:
+    values: ['datamodel.datamodel_Y_EC_NearIndex_4GeVis.M1M2DataModule']
+  data.n_cluster:
+    values: [20]  # 固定聚类数，专注于基因数量变化
+  data.top_k:
+    values: [3]  # 固定top_k，专注于基因数量变化
+  data.index_genes:
+    values: [
+      # 4个基因
+      ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2'],
+      
+      # 10个基因
+      ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2', 'HBB', 'SPI1', 'IGKC', 'TRANK1', 'HSPD1', 'MAL'],
+      
+      # 20个基因
+      ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2', 'HBB', 'SPI1', 'IGKC', 'TRANK1', 'HSPD1', 'MAL', 
+       'WDR43', 'HLA-DQA1', 'DECR1', 'CD28', 'ZNF326', 'TLR2', 'TRG-AS1', 'RPS26', 'SCARNA9', 'RNF20'],
+      
+      # 30个基因
+      ['MALAT1', 'TMSB4X', 'S100A8', 'HBA2', 'HBB', 'SPI1', 'IGKC', 'TRANK1', 'HSPD1', 'MAL', 
+       'WDR43', 'HLA-DQA1', 'DECR1', 'CD28', 'ZNF326', 'TLR2', 'TRG-AS1', 'RPS26', 'SCARNA9', 'RNF20',
+       'PPBP', 'ATG14', 'NOM1', 'CEP290', 'RGS1', 'FAM3C', 'ZNHIT6', 'TSR1', 'RPAP3', 'ESF1']
+    ]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - fit
+  - ${args}

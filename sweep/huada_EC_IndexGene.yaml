@@ -1,0 +1,24 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: HUADA_4data
+name: sweep_huada_EC_genes
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/Y_EC_IndexGene.yaml']
+  data.n_cluster:
+    values: [50]
+  data.top_k:
+    values: [6, 16, 26, 36, 46]
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - fit
+  - ${args}

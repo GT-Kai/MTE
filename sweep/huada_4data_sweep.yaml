@@ -1,0 +1,25 @@
+program: main.py
+method: grid
+entity: zangzelin
+project: HUADA_4data
+name: sweep_huada_4data_m1_gene_missing_rate_threshold
+
+metric:
+  goal: minimize
+  name: loss_all
+
+parameters:
+  config:
+    values: ['conf/step1/Y_EC.yaml', 'conf/step1/Y_K4.yaml', 'conf/step1/Y_K5.yaml','conf/step1/Y_C1.yaml']
+    # values: ['conf/step1/Y_C1.yaml', 'conf/step1/Y_EC.yaml', 'conf/step1/Y_K4.yaml', 'conf/step1/Y_K5.yaml']
+  data.m1_gene_missing_rate_threshold:
+    values: [0.2, 0.3]
+  data.top_genes_m1:
+    values: [600, 500, 400, 300, 200, 100]  # 600 500 400 300 200 100
+
+command:
+  - ${env}
+  - ${interpreter}
+  - ${program}
+  - fit
+  - ${args} 
